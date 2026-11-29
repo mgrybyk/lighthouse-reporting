@@ -3,6 +3,7 @@
     "target": "ES2024",
     "useDefineForClassFields": true,
     "module": "ESNext",
+    "types": ["node"],
     "skipLibCheck": true,
     /* Bundler mode */
     "moduleResolution": "bundler",

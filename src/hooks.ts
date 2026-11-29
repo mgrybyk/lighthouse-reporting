@@ -1,19 +1,11 @@
 import os from 'os'
 import path from 'path'
 import fse from 'fs-extra'
-import url from 'url'
+import { fileURLToPath } from 'url'
 import { INDEX_HTML, LH_OUT_DIR, PW_TMP_DIR } from './constants'
 
-let dirname
-if (typeof __dirname !== 'string') {
-    const filename = url.fileURLToPath(import.meta.url)
-    dirname = path.dirname(filename)
-} else {
-    dirname = __dirname
-}
-
 const reportDir = path.join(process.cwd(), process.env.LH_REPORT_DIR || LH_OUT_DIR)
-const htmlTemplatePath = path.join(dirname, 'lighthouse.html')
+const htmlTemplatePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'lighthouse.html')
 
 export async function lighthouseSetup() {
     await fse.ensureDir(reportDir)

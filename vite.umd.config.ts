@@ -1,7 +1,10 @@
 import { defineConfig } from 'vite'
-import { alias, entry, external, globals } from './vite.constants'
+import { alias, entry, external, globals } from './vite.constants.ts'
 
 export default defineConfig({
+    define: {
+        'import.meta.url': 'moduleUrl',
+    },
     resolve: {
         alias,
     },
@@ -13,11 +16,12 @@ export default defineConfig({
             name: 'lh_rep',
             formats: ['umd'],
         },
-        rollupOptions: {
+        rolldownOptions: {
             external,
             output: {
                 format: 'umd',
                 globals,
+                intro: "const moduleUrl = require('url').pathToFileURL(__filename).href",
             },
         },
     },

@@ -5,10 +5,10 @@
     "noEmit": false,
     "declaration": true,
     "emitDeclarationOnly": true,
+    "rootDir": "src",
     "outDir": "dist",
   },
-  "exclude": [
-    "vite.*.ts",
-    ".eslintrc.cjs"
+  "include": [
+    "src"
   ]
 }

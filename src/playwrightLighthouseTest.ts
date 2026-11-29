@@ -1,6 +1,5 @@
 import os from 'os'
 import path from 'path'
-import getPort from 'get-port'
 import { BrowserContext, chromium, test as base } from '@playwright/test'
 import { PW_TMP_DIR } from './constants'
 
@@ -9,6 +8,7 @@ export const playwrightLighthouseTest = base.extend<{ context: BrowserContext },
         // eslint-disable-next-line no-empty-pattern
         async ({}, use) => {
             // Assign a unique port for each playwright worker to support parallel tests
+            const { default: getPort } = await import('get-port')
             const port = await getPort()
             await use(port)
         },
