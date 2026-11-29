@@ -1,5 +1,8 @@
 # lighthouse-reporting
 
+> [!IMPORTANT]
+> This project is deprecated and no longer maintained. The final release is [`1.6.11`](https://www.npmjs.com/package/lighthouse-reporting/v/1.6.11).
+
 > Generate Lighthouse reports in HTML, CSV, and JSON formats, optimized for publishing in Jenkins or GitHub Actions.
 
 The reports include trend history support, allowing you to track performance improvements over time.
